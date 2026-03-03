@@ -28,11 +28,33 @@
                                 <div class="btn-group">
                                     <a href="{{ route('clients.show', $client->id) }}" class="btn btn-outline-info btn-sm">عرض</a>
                                     <a href="{{ route('clients.edit', $client->id) }}" class="btn btn-outline-primary btn-sm">تعديل</a>
-                                    <form action="{{ route('clients.destroy', $client->id) }}" method="POST" class="d-inline">
-                                        @csrf 
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('حذف؟')">حذف</button>
-                                    </form>
+                                    
+                                    <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $client->id }}">
+                                        حذف
+                                    </button>
+                                </div>
+
+                                <div class="modal fade" id="deleteModal{{ $client->id }}" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content border-0 shadow">
+                                            <div class="modal-header bg-light">
+                                                <h5 class="modal-title fw-bold text-danger">تأكيد الحذف</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body py-4">
+                                                <p class="mb-0 fs-5 text-start">هل أنت متأكد من رغبتك في حذف <strong>{{ $client->company }}</strong>؟</p>
+                                                <div class="text-start"><small class="text-muted">هذا الإجراء لا يمكن التراجع عنه.</small></div>
+                                            </div>
+                                            <div class="modal-footer bg-light border-0">
+                                                <button type="button" class="btn btn-light border" data-bs-dismiss="modal">إلغاء</button>
+                                                <form action="{{ route('clients.destroy', $client->id) }}" method="POST" class="d-inline">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger px-4">تأكيد الحذف</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </td>
                         </tr>

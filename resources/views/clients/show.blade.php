@@ -15,7 +15,7 @@
                     <span class="fw-bold fs-5">{{ $client->company }}</span>
                 </div>
                 <div class="col-md-4">
-                    <label class="text-muted d-block small">الرقم الضريبي (VAT)</label>
+                    <label class="text-muted d-block small">  (VAT)</label>
                     <span class="fw-bold fs-5">{{ $client->vat }}</span>
                 </div>
                 <div class="col-md-4">
@@ -30,8 +30,7 @@
                     <thead class="table-light">
                         <tr>
                             <th>عنوان المشروع</th>
-                            <th>الحالة</th>
-                            <th>تاريخ التسليم</th>
+                           
                         </tr>
                     </thead>
                     <tbody>

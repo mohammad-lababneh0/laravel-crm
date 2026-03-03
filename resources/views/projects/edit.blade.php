@@ -25,20 +25,8 @@
                     <input type="text" name="title" class="form-control" value="{{ $project->title }}" required>
                 </div>
 
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">الحالة</label>
-                        <select name="status" class="form-select" required>
-                            <option value="pending" {{ $project->status == 'pending' ? 'selected' : '' }}>قيد الانتظار</option>
-                            <option value="in_progress" {{ $project->status == 'in_progress' ? 'selected' : '' }}>جاري العمل</option>
-                            <option value="completed" {{ $project->status == 'completed' ? 'selected' : '' }}>مكتمل</option>
-                        </select>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">تاريخ التسليم</label>
-                        <input type="date" name="deadline" class="form-control" value="{{ $project->deadline }}" required>
-                    </div>
-                </div>
+               
+                
 
                 <div class="mb-4">
                     <label class="form-label">الوصف</label>
