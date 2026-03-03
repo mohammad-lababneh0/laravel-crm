@@ -9,21 +9,18 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('projects', function (Blueprint $table) {
-            $table->id();
-            $table->string('title');      
-        $table->text('description');   
-        $table->date('deadline');     
-        $table->string('status')->default('Open'); 
-        
-        
+  public function up()
+{
+    Schema::create('projects', function (Blueprint $table) {
+        $table->id();
         $table->foreignId('client_id')->constrained()->onDelete('cascade');
-            $table->timestamps();
-        });
-    }
-
+        $table->string('title');
+        $table->text('description')->nullable();
+        $table->string('status')->nullable();   
+        $table->date('deadline')->nullable();     
+        $table->timestamps();
+    });
+}
     /**
      * Reverse the migrations.
      */

@@ -6,15 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Project extends Model
 {
-
-
-    protected $fillable = [
-        'title', 
-        'description', 
-        'deadline', 
-        'status', 
-        'client_id'
-    ];
+    protected $fillable = ['client_id', 'title', 'description'];
 
     public function client()
     {

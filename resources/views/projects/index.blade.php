@@ -1,78 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <title>Projects Management</title>
-</head>
-<body class="bg-light p-5">
+@extends('layouts.app')
 
-    <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2>Projects Management</h2>
-            <a href="{{ route('projects.create') }}" class="btn btn-primary">+ New Project</a>
-        </div>
+@section('content')
+<div class="d-flex justify-content-between mb-3">
+    <h3>المشاريع</h3>
+    <a href="{{ route('projects.create') }}" class="btn btn-primary">إضافة مشروع</a>
+</div>
 
-        <div class="card shadow">
-            <div class="card-body">
-                <table class="table table-hover">
-                    <thead>
-                        <tr>
-                            <th>Title</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($projects as $project)
-                        <tr>
-                            <td>{{ $project->title }}</td>
-                            <td>{{ $project->status }}</td>
-                            <td>
-                                <button type="button" class="btn btn-sm btn-danger delete-btn" data-id="{{ $project->id }}">
-                                    Delete (JS)
-                                </button>
-
-                                <form id="delete-form-{{ $project->id }}" action="{{ url('projects/'.$project->id) }}" method="POST" style="display:none;">
-                                    @csrf
-                                    @method('DELETE')
-                                </form>
-                            </td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const deleteButtons = document.querySelectorAll('.delete-btn');
-
-            deleteButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const projectId = this.getAttribute('data-id');
-                    
-                    Swal.fire({
-                        title: 'هل أنت متأكد؟',
-                        text: "لن تستطيع التراجع عن هذا الحذف!",
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#d33',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'نعم، احذف!',
-                        cancelButtonText: 'إلغاء'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            document.getElementById('delete-form-' + projectId).submit();
-                        }
-                    });
-                });
-            });
-        });
-    </script>
-</body>
-</html>
+<table class="table table-white table-striped shadow-sm">
+    <thead>
+        <tr>
+            <th>العنوان</th>
+            <th>العميل</th>
+            <th>الحالة</th>
+            <th>التاريخ</th>
+            <th>العمليات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach($projects as $project)
+        <tr>
+            <td>{{ $project->title }}</td>
+            <td>{{ $project->client->company }}</td>
+            <td>{{ $project->status }}</td>
+            <td>{{ $project->deadline }}</td>
+            <td>
+                <a href="{{ route('projects.show', $project->id) }}" class="btn btn-sm btn-info text-white">عرض</a>
+                <a href="{{ route('projects.edit', $project->id) }}" class="btn btn-sm btn-primary">تعديل</a>
+                <form action="{{ route('projects.destroy', $project->id) }}" method="POST" style="display:inline">
+                    @csrf @method('DELETE')
+                    <button class="btn btn-sm btn-danger">حذف</button>
+                </form>
+            </td>
+        </tr>
+        @endforeach
+    </tbody>
+</table>
+@endsection

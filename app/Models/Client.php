@@ -6,11 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Client extends Model
 {
-    protected $fillable = [
-    'company',
-    'vat',
-    'address'
-];
+protected $fillable = ['company', 'vat', 'address'];
     public function projects()
     {
         return $this->hasMany(Project::class);
