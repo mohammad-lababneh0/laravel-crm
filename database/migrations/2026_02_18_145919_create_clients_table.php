@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('vat');
             $table->text('address');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

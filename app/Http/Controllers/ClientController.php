@@ -82,5 +82,18 @@ class ClientController extends Controller
     $client->delete();
     return redirect()->route('clients.index');
     
+    
+}
+public function deletedItems ()
+{  
+ $clients = Client::onlyTrashed()->get();
+ return view('clients.deleted_items',compact('clients'));
+}
+
+public function restore($id)
+{
+ $client = Client::withTrashed()->findOrFail($id);
+ $client->restore();
+ return redirect()->route('clients.index')-> with('success');
 }
 }

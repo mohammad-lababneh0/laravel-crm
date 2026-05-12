@@ -66,4 +66,16 @@ class ProjectController extends Controller
         $project->delete();
         return redirect()->route('projects.index');
     }
+
+    public function deletedItems()
+    {
+        $projects = Project::onlyTrashed()->get();
+    return view('projects.deleted_items', compact('projects'));
+    }
+    public function restore($id)
+{
+    $project = Project::withTrashed()->findOrFail($id);
+    $project->restore();
+    return redirect()->route('projects.index')->with('success');
+}
 }
